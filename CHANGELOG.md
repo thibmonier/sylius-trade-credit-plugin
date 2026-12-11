@@ -2,6 +2,17 @@
 
 ## [Unreleased]
 
+## [1.2.1] - 2026-12-11
+
+### Fixed
+
+- The extension accepts the configuration typed as `mixed` (PHPStan 2.4 with `symfony/config` 8.2). Same result.
+
+### Changed
+
+- Development only: the platform health plugin `^0.7` in `require-dev` (it stays only suggested); the CI runs
+  Symfony 7.4 instead of 6.4.
+
 ## [1.2.0] - 2026-11-28
 
 ### Added
