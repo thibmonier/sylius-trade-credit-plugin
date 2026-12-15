@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Rector\CodeQuality\Rector\ClassMethod\LocallyCalledStaticMethodToNonStaticRector;
 use Rector\Config\RectorConfig;
+use Rector\DeadCode\Rector\Cast\RecastingRemovalRector;
 use Rector\DeadCode\Rector\ClassMethod\RemoveUnusedPublicMethodParameterRector;
 use Rector\Php82\Rector\Class_\ReadOnlyClassRector;
 use Rector\TypeDeclaration\Rector\ClassMethod\NarrowObjectReturnTypeRector;
@@ -23,6 +24,8 @@ return RectorConfig::configure()
         ReadOnlyClassRector::class,
         // Public API and BC for extenders: turning a public static method into an instance method breaks every caller.
         LocallyCalledStaticMethodToNonStaticRector::class,
+        // Result depends on the inferred type of array_key_first() (int|string|null): the CI (Sylius 2.2) wants the cast removed, a local run keeps it. The cast is what makes the return type string.
+        RecastingRemovalRector::class => [__DIR__ . '/src/Import/PaymentCsvReader.php'],
     ])
     ->withPhpSets()
     ->withPreparedSets(
