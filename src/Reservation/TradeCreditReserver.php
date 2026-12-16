@@ -65,7 +65,7 @@ final readonly class TradeCreditReserver
     public function reserve(OrderInterface $order, PaymentMethodInterface $paymentMethod, bool $refreshEntities = true): void
     {
         $context = $this->validator->validate($order, $paymentMethod);
-        if (null === $context) {
+        if (!$context instanceof \Tmonier\SyliusTradeCreditPlugin\Reservation\ReservationContext) {
             return;
         }
 
