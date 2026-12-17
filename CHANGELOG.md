@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [1.2.2] - 2026-12-17
+
+### Changed
+
+- Internal modernisation with Rector, no behaviour change.
+
 ## [1.2.1] - 2026-12-11
 
 ### Fixed
